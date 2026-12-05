@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Privacy Policy — PDF Manager</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #f8fafc; color: #1e293b; }
+    .info-page-view { position: static; min-height: 100vh; min-height: 100dvh; overflow: visible; }
+    /* Dedicated About / Contact / Privacy Pages */
+    .info-page-view {
+      position: fixed;
+      inset: 0;
+      z-index: 1050;
+      background: #f8fafc;
+      color: #1e293b;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+    .info-page-view[hidden] {
+      display: none !important;
+    }
+    .info-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #0f172a;
+      color: #ffffff;
+      border-bottom: 1px solid #1e293b;
+      padding: max(10px, env(safe-area-inset-top)) 16px 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.16);
+    }
+    .info-header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .info-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 16px;
+      color: #ffffff;
+    }
+    .info-brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #0f766e);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .info-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .info-tab-btn,
+    .info-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .info-tab-btn:hover,
+    .info-back-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+    .info-tab-btn.active {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+    .info-back-btn {
+      background: #0f766e;
+      border-color: #14b8a6;
+      color: #ffffff;
+    }
+    .info-back-btn:hover {
+      background: #115e59;
+    }
+    .info-main {
+      flex: 1;
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+    }
+    .info-hero {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 26px 24px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+      margin-bottom: 20px;
+    }
+    .info-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      margin-bottom: 10px;
+    }
+    .info-hero h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+    .info-hero p {
+      margin: 0;
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.6;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .info-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 1px 6px rgba(15, 23, 42, 0.03);
+    }
+    .info-card h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .info-card p,
+    .info-card li {
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.55;
+    }
+    .info-card ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .info-contact-email-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      margin: 14px 0;
+    }
+    .info-email-link {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1d4ed8;
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .info-email-link:hover {
+      text-decoration: underline;
+    }
+    .info-copy-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .info-copy-btn:hover {
+      background: #e2e8f0;
+    }
+    .info-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .info-form input,
+    .info-form select,
+    .info-form textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+    .info-form button[type="submit"] {
+      align-self: flex-start;
+      padding: 9px 16px;
+      border-radius: 9px;
+      border: 0;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .info-form button[type="submit"]:hover {
+      background: #1d4ed8;
+    }
+    .info-page-footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 12px;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .app-footer-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: 10px;
+    }
+    .app-footer-link {
+      color: #2563eb;
+      background: none;
+      border: 0;
+      padding: 0;
+      font-size: 9.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .app-footer-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="info-page-view">
+    <header class="info-header">
+      <div class="info-header-inner">
+        <div class="info-brand">
+          <span class="info-brand-icon" aria-hidden="true">▤</span>
+          <span>PDF Manager</span>
+        </div>
+        <nav class="info-nav" aria-label="Information pages">
+          <a href="./about.html" class="info-tab-btn">About</a>
+          <a href="./contact.html" class="info-tab-btn">Contact</a>
+          <a href="./privacy.html" class="info-tab-btn active">Privacy Policy</a>
+          <a href="./index.html" class="info-back-btn">← Open PDF Manager</a>
+        </nav>
+      </div>
+    </header>
+    <main class="info-main">
+          <div class="info-hero">
+            <span class="info-pill">Privacy Policy</span>
+            <h1>Your Files Stay on Your Device</h1>
+            <p><b>Effective Date:</b> December 2026 &nbsp;|&nbsp; <b>Owner:</b> Gaurav Kumar Singh</p>
+            <p style="margin-top:8px;">PDF Manager is architected from the ground up as a local, client-side application so sensitive engineering drawings, financial statements, and business PDFs remain strictly private on your own computer, tablet, or phone.</p>
+          </div>
+          <div class="info-grid">
+            <div class="info-card">
+              <h2>🔒 100% Local File Processing</h2>
+              <p>All PDF viewing, markup drawing, text/comment editing, page rotation/cropping, merging, splitting, password removal, and AES-256 PDF encryption happen locally inside your web browser using JavaScript and WebAssembly. Your PDF files and document passwords are <b>never uploaded</b> to any server or third-party cloud service.</p>
+            </div>
+            <div class="info-card">
+              <h2>💾 Local Browser Storage</h2>
+              <p>To prevent accidental work loss when refreshing a tab, your browser may store active session documents, markups, stamps, and local preferences strictly inside your device's browser storage (IndexedDB, sessionStorage, and localStorage). You can clear this data at any time using the built-in <b>Remove PDF / Reset</b> buttons or by clearing browser site data.</p>
+            </div>
+            <div class="info-card">
+              <h2>🌐 Network &amp; Third-Party CDNs</h2>
+              <p><b>Online Edition (index.html):</b> Loads open-source client-side libraries (such as PDF.js, pdf-lib, ExcelJS, Tailwind CSS, and qpdf-wasm) from public CDNs as standard script downloads; zero file or user content is ever sent in those requests.</p>
+              <p style="margin-top:6px;"><b>Offline Edition (PDF_Manager_Offline.html):</b> Bundles scripts locally for completely offline browser usage without external network calls.</p>
+            </div>
+            <div class="info-card">
+              <h2>📩 Contact About Privacy</h2>
+              <p>We do not sell, track, or collect personal PDF content, advertising profiles, or document analytics. If you have any privacy questions or concerns, please email:</p>
+              <p style="margin-top:8px;"><a class="info-email-link" href="mailto:gauravcivil04@gmail.com">gauravcivil04@gmail.com</a></p>
+            </div>
+          </div>
+    </main>
+    <footer class="info-page-footer">
+      © 2026 Gaurav Kumar Singh. All rights reserved. &nbsp;|&nbsp;
+      <a href="mailto:gauravcivil04@gmail.com" style="color:#2563eb;text-decoration:none;font-weight:600;">gauravcivil04@gmail.com</a>
+    </footer>
+  </div>
+  <script>
+    document.querySelectorAll("[data-copy-email]").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        var email = btn.getAttribute("data-copy-email");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(function() {
+            btn.textContent = "✓ Copied";
+            setTimeout(function() { btn.textContent = "📋 Copy Email"; }, 1800);
+          }).catch(function() {});
+        }
+      });
+    });
+    document.querySelectorAll("form[data-contact-mailto]").forEach(function(form) {
+      form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        var fd = new FormData(form);
+        var subject = "[" + (fd.get("topic") || "PDF Manager") + "] " + (fd.get("subject") || "");
+        var body = String(fd.get("body") || "");
+        window.location.href = "mailto:gauravcivil04@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      });
+    });
+  </script>
+</body>
+</html>
